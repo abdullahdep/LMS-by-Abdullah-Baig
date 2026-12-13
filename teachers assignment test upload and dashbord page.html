@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMS - Teacher Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: #007bff;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 15px 5%;
+            border-bottom: 1px solid #ddd;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-right: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #007bff;
+        }
+
+        /* Main Container */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            font-size: 25px;
+            margin-bottom: 30px;
+        }
+
+        /* Sections */
+        .section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .section h2 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 30px;
+        }
+
+        /* Form */
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 22px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .draft {
+            background: #6c757d;
+        }
+
+        .publish {
+            background: #007bff;
+        }
+
+        .edit {
+            background: #28a745;
+            padding: 8px 12px;
+        }
+
+        .close {
+            background: #dc3545;
+            padding: 8px 12px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 14px;
+            text-align: center;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .status {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .section {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 550px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h2>SAMS</h2>
+        <h3>Teacher Dashboard</h3>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="teacher-dashboard.html">Dashboard</a>
+        <a href="#create">Assignments</a>
+        <a href="#manage">Submissions</a>
+        <a href="login.html">Logout</a>
+    </nav>
+
+    <div class="container">
+
+        <h2 class="welcome">Welcome, Teacher!</h2>
+
+        <!-- Create Assignment -->
+        <div class="section" id="create">
+
+            <h2>CREATE NEW ASSIGNMENT</h2>
+
+            <form id="assignmentForm">
+
+                <label for="title">Assignment Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Enter assignment title"
+                    required
+                >
+
+                <label for="instructions">Instructions</label>
+                <textarea
+                    id="instructions"
+                    placeholder="Enter assignment instructions"
+                    required
+                ></textarea>
+
+                <label for="deadline">Submission Deadline</label>
+                <input
+                    type="datetime-local"
+                    id="deadline"
+                    required
+                >
+
+                <label for="marks">Maximum Marks</label>
+                <input
+                    type="number"
+                    id="marks"
+                    placeholder="Enter maximum marks"
+                    min="1"
+                    required
+                >
+
+                <div class="buttons">
+                    <button type="button" class="draft"
+                        onclick="saveAssignment('Draft')">
+                        Save as Draft
+                    </button>
+
+                    <button type="button" class="publish"
+                        onclick="saveAssignment('Published')">
+                        Publish Assignment
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- Manage Assignments -->
+        <div class="section" id="manage">
+
+            <h2>MANAGE ASSIGNMENTS</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="assignmentList">
+
+                    <tr>
+                        <td>PHP Project</td>
+                        <td>15 Nov 2026</td>
+                        <td class="status">Published</td>
+                        <td>
+                            <button class="edit"
+                                onclick="editAssignment(this)">
+                                Edit
+                            </button>
+
+                            <button class="close"
+                                onclick="closeAssignment(this)">
+                                Close
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Database Task</td>
+                        <td>18 Nov 2026</td>
+                        <td class="status">Published</td>
+                        <td>
+                            <button class="edit"
+                                onclick="editAssignment(this)">
+                                Edit
+                            </button>
+
+                            <button class="close"
+                                onclick="closeAssignment(this)">
+                                Close
+                            </button>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+
+        function saveAssignment(status) {
+
+            let title = document.getElementById("title").value;
+            let instructions = document.getElementById("instructions").value;
+            let deadline = document.getElementById("deadline").value;
+            let marks = document.getElementById("marks").value;
+
+            if (!title || !instructions || !deadline || !marks) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            let date = new Date(deadline).toLocaleDateString("en-GB", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            });
+
+            let table = document.getElementById("assignmentList");
+
+            let row = table.insertRow();
+
+            row.innerHTML = `
+                <td>${escapeHTML(title)}</td>
+                <td>${date}</td>
+                <td class="status">${status}</td>
+                <td>
+                    <button class="edit" onclick="editAssignment(this)">
+                        Edit
+                    </button>
+                    <button class="close" onclick="closeAssignment(this)">
+                        Close
+                    </button>
+                </td>
+            `;
+
+            alert("Assignment saved successfully as " + status + "!");
+
+            document.getElementById("assignmentForm").reset();
+        }
+
+        function editAssignment(button) {
+
+            let row = button.closest("tr");
+            let title = row.cells[0].innerText;
+
+            document.getElementById("title").value = title;
+
+            alert("Assignment selected for editing. Update its details and save again.");
+
+            row.remove();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function closeAssignment(button) {
+
+            if (confirm("Are you sure you want to close this assignment?")) {
+                let row = button.closest("tr");
+                row.cells[2].innerText = "Closed";
+                row.cells[2].style.color = "red";
+            }
+        }
+
+        function escapeHTML(value) {
+            return value.replace(/[&<>"']/g, function(char) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+            });
+        }
+
+    </script>
+
+</body>
+</html>

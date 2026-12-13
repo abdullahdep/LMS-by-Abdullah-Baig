@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMS - Assignment Submission</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: #007bff;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 15px 5%;
+            border-bottom: 1px solid #ddd;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-right: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #007bff;
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 750px;
+            margin: 40px auto;
+        }
+
+        .section {
+            background: white;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .section h2 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 30px;
+        }
+
+        .assignment-info {
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .assignment-info p {
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .instructions {
+            background: #f4f6f9;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            margin: 15px 0;
+        }
+
+        /* File Upload */
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            background: #fff;
+        }
+
+        /* Submit Button */
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        /* Status */
+        .status {
+            margin-top: 25px;
+            padding: 15px;
+            background: #e8f5e9;
+            color: #218838;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h2>SAMS</h2>
+        <h3>Assignment Submission</h3>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="assignments.html">Assignments</a>
+        <a href="results.html">Results</a>
+        <a href="login.html">Logout</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <div class="section">
+
+            <h2>SUBMIT ASSIGNMENT</h2>
+
+            <!-- Assignment Details -->
+            <div class="assignment-info">
+
+                <p>
+                    <strong>Assignment:</strong>
+                    PHP Web Development
+                </p>
+
+                <strong>Instructions:</strong>
+
+                <div class="instructions">
+                    Develop a simple PHP application using
+                    MySQL database connectivity.
+                </div>
+
+                <p>
+                    <strong>Deadline:</strong>
+                    15 November 2026
+                </p>
+
+                <p>
+                    <strong>Maximum Marks:</strong>
+                    100
+                </p>
+
+            </div>
+
+            <!-- Upload Form -->
+            <form id="submissionForm">
+
+                <label for="assignmentFile">
+                    Upload Your Assignment
+                </label>
+
+                <input
+                    type="file"
+                    id="assignmentFile"
+                    accept=".pdf,.doc,.docx,.zip"
+                    required
+                >
+
+                <button type="submit">
+                    SUBMIT ASSIGNMENT
+                </button>
+
+            </form>
+
+            <!-- Submission Status -->
+            <div class="status" id="submissionStatus">
+                Submission Status: Not Submitted
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+
+        document.getElementById("submissionForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let file = document.getElementById("assignmentFile").files[0];
+
+            if (!file) {
+                alert("Please select your assignment file!");
+                return;
+            }
+
+            let allowedTypes = [
+                "application/pdf",
+                "application/msword",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "application/zip",
+                "application/x-zip-compressed"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+                alert("Please upload a PDF, DOC, DOCX, or ZIP file.");
+                return;
+            }
+
+            document.getElementById("submissionStatus").innerText =
+                "Submission Status: Submitted";
+
+            document.getElementById("submissionStatus").style.background =
+                "#e8f5e9";
+
+            alert("Assignment submitted successfully!");
+
+        });
+
+    </script>
+
+</body>
+</html>

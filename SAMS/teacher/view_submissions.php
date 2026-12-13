@@ -1,0 +1,6 @@
+<?php
+require_once __DIR__.'/../includes/auth_check.php';requireRole('teacher');require_once __DIR__.'/../config/db.php';$teacherId=$_SESSION['user']['id'];$stmt=$conn->prepare("SELECT s.*,u.name student_name,a.title,a.max_marks FROM submissions s JOIN users u ON u.id=s.student_id JOIN assignments a ON a.id=s.assignment_id WHERE a.teacher_id=? ORDER BY s.submitted_at DESC");$stmt->bind_param('i',$teacherId);$stmt->execute();$result=$stmt->get_result();
+$pageTitle='Submissions - SAMS';include __DIR__.'/../includes/header.php';include __DIR__.'/../includes/navbar.php';include __DIR__.'/../includes/sidebar.php';
+?>
+<main class="main"><div class="page-head"><h1>Student Submissions</h1></div><div class="panel table-wrap"><table><thead><tr><th>Student</th><th>Assignment</th><th>File</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody><?php while($row=$result->fetch_assoc()){?><tr><td><?=e($row['student_name'])?></td><td><?=e($row['title'])?></td><td><?=e($row['original_name'])?></td><td><?=formatDate($row['submitted_at'])?></td><td><?=is_null($row['marks'])?'Ungraded':$row['marks'].' / '.$row['max_marks']?></td><td><a class="btn btn-small" href="grade_assignment.php?id=<?=$row['id']?>">Evaluate</a></td></tr><?php }?></tbody></table></div></main>
+<?php include __DIR__.'/../includes/footer.php'; ?>

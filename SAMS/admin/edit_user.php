@@ -1,0 +1,8 @@
+<?php
+require_once __DIR__.'/../includes/auth_check.php'; requireRole('admin'); require_once __DIR__.'/../config/db.php';
+$id=(int)($_GET['id']??0);$stmt=$conn->prepare('SELECT id,name,email,role FROM users WHERE id=?');$stmt->bind_param('i',$id);$stmt->execute();$user=$stmt->get_result()->fetch_assoc();if(!$user)redirect($_SERVER['HTTP_REFERER']??'dashboard.php');
+if($_SERVER['REQUEST_METHOD']==='POST'){ $name=trim($_POST['name']??'');$email=trim($_POST['email']??'');$password=$_POST['password']??'';if($password!==''){$hash=password_hash($password,PASSWORD_DEFAULT);$stmt=$conn->prepare('UPDATE users SET name=?,email=?,password=? WHERE id=?');$stmt->bind_param('sssi',$name,$email,$hash,$id);}else{$stmt=$conn->prepare('UPDATE users SET name=?,email=? WHERE id=?');$stmt->bind_param('ssi',$name,$email,$id);} $stmt->execute();flash('success','User updated.');redirect($user['role']==='teacher'?'manage_teachers.php':'manage_students.php');}
+$pageTitle='Edit User - SAMS';include __DIR__.'/../includes/header.php';include __DIR__.'/../includes/navbar.php';include __DIR__.'/../includes/sidebar.php';
+?>
+<main class="main"><div class="page-head"><h1>Edit User</h1></div><div class="panel"><form method="post" class="form-grid"><label>Name<input name="name" value="<?=e($user['name'])?>" required></label><label>Email<input name="email" type="email" value="<?=e($user['email'])?>" required></label><label>New Password <small>(leave blank to keep current)</small><input name="password" type="password"></label><button class="btn">Save Changes</button></form></div></main>
+<?php include __DIR__.'/../includes/footer.php'; ?>
