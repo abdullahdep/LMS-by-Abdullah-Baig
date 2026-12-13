@@ -39,3 +39,20 @@ Change these credentials after installation.
 
 Submitted files are limited to PDF, DOC, DOCX, and ZIP formats, with a 10 MB size limit.
 Admins can manage student upload permissions and block student or teacher accounts from the Access Control page. A reason is required when blocking an account and is shown to that user at sign-in.
+
+
+## installation
+open mention below in cmd :
+
+```
+winget install PHP.PHP.8.5
+
+php -S localhost:8000 -t . 
+
+```
+Open mention below in chrome:
+
+```
+http://localhost:8000/SAMS/
+
+```
