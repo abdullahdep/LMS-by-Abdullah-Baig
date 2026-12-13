@@ -16,6 +16,15 @@ A procedural PHP and MySQL/TiDB application with separate admin, teacher, and st
 
    Open `http://localhost:8000/SAMS/`.
 
+   For an existing database, run this migration once before deploying the access controls:
+
+   ```sql
+   ALTER TABLE users
+      ADD COLUMN account_active TINYINT(1) NOT NULL DEFAULT 1,
+      ADD COLUMN can_submit_assignments TINYINT(1) NOT NULL DEFAULT 1,
+      ADD COLUMN access_reason TEXT NULL;
+   ```
+
 ## Demo Accounts
 
 The seed data creates these accounts with password `password`:
@@ -29,3 +38,4 @@ Change these credentials after installation.
 ## Uploads
 
 Submitted files are limited to PDF, DOC, DOCX, and ZIP formats, with a 10 MB size limit.
+Admins can manage student upload permissions and block student or teacher accounts from the Access Control page. A reason is required when blocking an account and is shown to that user at sign-in.

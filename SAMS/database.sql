@@ -7,6 +7,9 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(190) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     role ENUM('admin','teacher','student') NOT NULL,
+    account_active TINYINT(1) NOT NULL DEFAULT 1,
+    can_submit_assignments TINYINT(1) NOT NULL DEFAULT 1,
+    access_reason TEXT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id)
 );
